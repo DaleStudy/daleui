@@ -68,7 +68,7 @@
 | fgSolid.neutral          | {colors.slate.1}   | {colors.darkSage.1}   | solid 배경 위 전경색   |
 | fgSolid.brand            | {colors.violet.2}  | {colors.darkTeal.1}   | solid 배경 위 전경색   |
 | fgSolid.success          | {colors.green.1}   | {colors.darkGreen.1}  | solid 배경 위 전경색   |
-| fgSolid.warning          | {colors.amber.1}   | {colors.darkAmber.2}  | solid 배경 위 전경색   |
+| fgSolid.warning          | {colors.amber.12}  | {colors.darkAmber.2}  | solid 배경 위 전경색   |
 | fgSolid.danger           | {colors.red.1}     | {colors.darkRed.2}    | solid 배경 위 전경색   |
 | fgSolid.info             | {colors.blue.1}    | {colors.darkBlue.2}   | solid 배경 위 전경색   |
 | bg.brand.DEFAULT         | {colors.violet.2}  | {colors.darkTeal.2}   | 배경색                 |
@@ -128,7 +128,7 @@
 | fg.neutral.placeholder   | {colors.slate.7}   | {colors.darkSage.9}   | 전경색 (텍스트·아이콘) |
 | fg.neutral.disabled      | {colors.slate.7}   | {colors.darkSage.9}   | 전경색 (텍스트·아이콘) |
 | fg.success               | {colors.green.11}  | {colors.darkGreen.11} | 전경색 (텍스트·아이콘) |
-| fg.warning               | {colors.amber.11}  | {colors.darkAmber.11} | 전경색 (텍스트·아이콘) |
+| fg.warning               | {colors.amber.12}  | {colors.darkAmber.11} | 전경색 (텍스트·아이콘) |
 | fg.danger                | {colors.red.11}    | {colors.darkRed.11}   | 전경색 (텍스트·아이콘) |
 | fg.info                  | {colors.blue.11}   | {colors.darkBlue.11}  | 전경색 (텍스트·아이콘) |
 

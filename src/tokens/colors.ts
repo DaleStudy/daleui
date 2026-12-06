@@ -18,7 +18,7 @@ export const semanticColors: SemanticTokens["colors"] = {
       value: { base: "{colors.green.1}", _dark: "{colors.darkGreen.1}" },
     },
     warning: {
-      value: { base: "{colors.amber.1}", _dark: "{colors.darkAmber.2}" },
+      value: { base: "{colors.amber.12}", _dark: "{colors.darkAmber.2}" },
     },
     danger: { value: { base: "{colors.red.1}", _dark: "{colors.darkRed.2}" } },
     info: { value: { base: "{colors.blue.1}", _dark: "{colors.darkBlue.2}" } },
@@ -225,7 +225,7 @@ export const semanticColors: SemanticTokens["colors"] = {
       value: { base: "{colors.green.11}", _dark: "{colors.darkGreen.11}" },
     },
     warning: {
-      value: { base: "{colors.amber.11}", _dark: "{colors.darkAmber.11}" },
+      value: { base: "{colors.amber.12}", _dark: "{colors.darkAmber.11}" },
     },
     danger: {
       value: { base: "{colors.red.11}", _dark: "{colors.darkRed.11}" },
