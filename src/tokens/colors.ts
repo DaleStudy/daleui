@@ -12,13 +12,13 @@ export const semanticColors: SemanticTokens["colors"] = {
       value: { base: "{colors.slate.1}", _dark: "{colors.darkSage.1}" },
     },
     brand: {
-      value: { base: "{colors.violet.1}", _dark: "{colors.darkTeal.1}" },
+      value: { base: "{colors.violet.2}", _dark: "{colors.darkTeal.1}" },
     },
     success: {
       value: { base: "{colors.green.1}", _dark: "{colors.darkGreen.1}" },
     },
     warning: {
-      value: { base: "{colors.amber.12}", _dark: "{colors.darkAmber.2}" },
+      value: { base: "{colors.amber.1}", _dark: "{colors.darkAmber.2}" },
     },
     danger: { value: { base: "{colors.red.1}", _dark: "{colors.darkRed.2}" } },
     info: { value: { base: "{colors.blue.1}", _dark: "{colors.darkBlue.2}" } },
@@ -105,9 +105,19 @@ export const semanticColors: SemanticTokens["colors"] = {
       value: { base: "{colors.green.8}", _dark: "{colors.darkGreen.8}" },
     },
     warning: {
-      value: { base: "{colors.amber.7}", _dark: "{colors.darkAmber.7}" },
+      value: { base: "{colors.amber.12}", _dark: "{colors.darkAmber.7}" },
     },
-    danger: { value: { base: "{colors.red.9}", _dark: "{colors.darkRed.8}" } },
+    danger: {
+      DEFAULT: {
+        value: { base: "{colors.red.9}", _dark: "{colors.darkRed.8}" },
+      },
+      hover: {
+        value: { base: "{colors.red.10}", _dark: "{colors.darkRed.9}" },
+      },
+      active: {
+        value: { base: "{colors.red.11}", _dark: "{colors.darkRed.10}" },
+      },
+    },
     info: { value: { base: "{colors.blue.9}", _dark: "{colors.darkBlue.9}" } },
   },
   bgSolid: {
@@ -215,7 +225,7 @@ export const semanticColors: SemanticTokens["colors"] = {
       value: { base: "{colors.green.11}", _dark: "{colors.darkGreen.11}" },
     },
     warning: {
-      value: { base: "{colors.amber.12}", _dark: "{colors.darkAmber.11}" },
+      value: { base: "{colors.amber.11}", _dark: "{colors.darkAmber.11}" },
     },
     danger: {
       value: { base: "{colors.red.11}", _dark: "{colors.darkRed.11}" },
@@ -382,7 +392,7 @@ export const colors: Tokens["colors"] = {
     8: { value: "#E2A336" },
     9: { value: "#FFC53D" },
     10: { value: "#FFBA18" },
-    11: { value: "#DD9E08" },
+    11: { value: "#CA8E00" },
     12: { value: "#4F3422" },
   },
   darkAmber: {

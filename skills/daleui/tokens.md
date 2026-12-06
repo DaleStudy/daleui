@@ -66,9 +66,9 @@
 | ------------------------ | ------------------ | --------------------- | ---------------------- |
 | appBg                    | {colors.white}     | {colors.black}        | 앱 전체 배경           |
 | fgSolid.neutral          | {colors.slate.1}   | {colors.darkSage.1}   | solid 배경 위 전경색   |
-| fgSolid.brand            | {colors.violet.1}  | {colors.darkTeal.1}   | solid 배경 위 전경색   |
+| fgSolid.brand            | {colors.violet.2}  | {colors.darkTeal.1}   | solid 배경 위 전경색   |
 | fgSolid.success          | {colors.green.1}   | {colors.darkGreen.1}  | solid 배경 위 전경색   |
-| fgSolid.warning          | {colors.amber.12}  | {colors.darkAmber.2}  | solid 배경 위 전경색   |
+| fgSolid.warning          | {colors.amber.1}   | {colors.darkAmber.2}  | solid 배경 위 전경색   |
 | fgSolid.danger           | {colors.red.1}     | {colors.darkRed.2}    | solid 배경 위 전경색   |
 | fgSolid.info             | {colors.blue.1}    | {colors.darkBlue.2}   | solid 배경 위 전경색   |
 | bg.brand.DEFAULT         | {colors.violet.2}  | {colors.darkTeal.2}   | 배경색                 |
@@ -94,8 +94,10 @@
 | border.neutral.disabled  | {colors.slate.6}   | {colors.darkSage.7}   | 테두리·아웃라인        |
 | border.neutral.focus     | {colors.slate.8}   | {colors.darkSage.8}   | 테두리·아웃라인        |
 | border.success           | {colors.green.8}   | {colors.darkGreen.8}  | 테두리·아웃라인        |
-| border.warning           | {colors.amber.7}   | {colors.darkAmber.7}  | 테두리·아웃라인        |
-| border.danger            | {colors.red.9}     | {colors.darkRed.8}    | 테두리·아웃라인        |
+| border.warning           | {colors.amber.12}  | {colors.darkAmber.7}  | 테두리·아웃라인        |
+| border.danger.DEFAULT    | {colors.red.9}     | {colors.darkRed.8}    | 테두리·아웃라인        |
+| border.danger.hover      | {colors.red.10}    | {colors.darkRed.9}    | 테두리·아웃라인        |
+| border.danger.active     | {colors.red.11}    | {colors.darkRed.10}   | 테두리·아웃라인        |
 | border.info              | {colors.blue.9}    | {colors.darkBlue.9}   | 테두리·아웃라인        |
 | bgSolid.brand.DEFAULT    | {colors.violet.9}  | {colors.darkTeal.9}   | solid 컴포넌트 배경    |
 | bgSolid.brand.hover      | {colors.violet.10} | {colors.darkTeal.10}  | solid 컴포넌트 배경    |
@@ -126,7 +128,7 @@
 | fg.neutral.placeholder   | {colors.slate.7}   | {colors.darkSage.9}   | 전경색 (텍스트·아이콘) |
 | fg.neutral.disabled      | {colors.slate.7}   | {colors.darkSage.9}   | 전경색 (텍스트·아이콘) |
 | fg.success               | {colors.green.11}  | {colors.darkGreen.11} | 전경색 (텍스트·아이콘) |
-| fg.warning               | {colors.amber.12}  | {colors.darkAmber.11} | 전경색 (텍스트·아이콘) |
+| fg.warning               | {colors.amber.11}  | {colors.darkAmber.11} | 전경색 (텍스트·아이콘) |
 | fg.danger                | {colors.red.11}    | {colors.darkRed.11}   | 전경색 (텍스트·아이콘) |
 | fg.info                  | {colors.blue.11}   | {colors.darkBlue.11}  | 전경색 (텍스트·아이콘) |
 
