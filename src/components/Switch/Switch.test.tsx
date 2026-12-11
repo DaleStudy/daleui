@@ -135,6 +135,14 @@ describe("상태 관리", () => {
     expect(toggle).toBeChecked();
   });
 
+  test("제어 모드: checked와 name을 함께 전달하면 폼 제출용 hidden input이 렌더링된다.", () => {
+    render(<Switch checked={false} name="notifications" />);
+    const checkboxes = screen.getAllByRole("checkbox", { hidden: true });
+    expect(
+      checkboxes.some((cb) => cb.getAttribute("name") === "notifications"),
+    ).toBe(true);
+  });
+
   test("비제어 모드: defaultChecked 후 클릭으로 상태를 변경할 수 있다.", async () => {
     const user = userEvent.setup();
     render(<Switch defaultChecked={false} />);
