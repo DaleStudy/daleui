@@ -3084,24 +3084,26 @@ Flex의 가로 배치 패턴(`direction="row"`, `align="center"`)을 의미 있�
 </div>
 ```
 
-## Toggle
+## Switch
 
-토글(Toggle)은 On/Off 두 가지 상태를 즉시 전환할 수 있는 컴포넌트입니다.
+스위치(Switch)는 On/Off 두 가지 상태를 즉시 전환할 수 있는 컴포넌트입니다.
 별도의 저장이나 확인 절차 없이 선택 즉시 설정이 반영되는 항목에 사용합니다.
 
-`import { Toggle } from "daleui"`
+`import { Switch } from "daleui"`
 
-| prop           | 타입                         | 기본값 | 설명                       |
-| -------------- | ---------------------------- | ------ | -------------------------- |
-| size           | `ToggleSize`                 | `"md"` | 사이즈                     |
-| checked        | `boolean`                    | -      | 제어 모드 체크 여부        |
-| defaultChecked | `boolean`                    | -      | 비제어 모드 초기 체크 여부 |
-| disabled       | `boolean`                    | -      | 비활성화 여부              |
-| readOnly       | `boolean`                    | -      | 읽기 전용 여부             |
-| onChange       | `(checked: boolean) => void` | -      | 체크 상태 변경 핸들러      |
-| label          | `string`                     | -      | 라벨 내용                  |
-| name           | `string`                     | -      | 폼 name                    |
-| ref            | `Ref<HTMLInputElement>`      | -      | 입력 요소 참조             |
+| prop            | 타입                         | 기본값 | 설명                                                   |
+| --------------- | ---------------------------- | ------ | ------------------------------------------------------ |
+| size            | `SwitchSize`                 | `"md"` | 사이즈                                                 |
+| checked         | `boolean`                    | -      | 제어 모드 체크 여부                                    |
+| defaultChecked  | `boolean`                    | -      | 비제어 모드 초기 체크 여부                             |
+| disabled        | `boolean`                    | -      | 비활성화 여부                                          |
+| readOnly        | `boolean`                    | -      | 읽기 전용 여부                                         |
+| onChange        | `(checked: boolean) => void` | -      | 체크 상태 변경 핸들러                                  |
+| label           | `string`                     | -      | 라벨 내용                                              |
+| name            | `string`                     | -      | 폼 name                                                |
+| ref             | `Ref<HTMLInputElement>`      | -      | 입력 요소 참조                                         |
+| aria-label      | `string`                     | -      | label 없이 사용할 때 스크린 리더용 접근 가능한 이름    |
+| aria-labelledby | `string`                     | -      | label 없이 사용할 때 외부 요소로 접근 가능한 이름 지정 |
 
 ### 예시
 
@@ -3110,16 +3112,16 @@ Flex의 가로 배치 패턴(`direction="row"`, `align="center"`)을 의미 있�
 ```tsx
 <div className={vstack({ gap: "16", alignItems: "flex-start" })}>
   <div className={hstack({ gap: "8", alignItems: "center" })}>
-    <Toggle size="sm" />
-    <Toggle size="sm" defaultChecked label="sm" />
+    <Switch size="sm" />
+    <Switch size="sm" defaultChecked label="sm" />
   </div>
   <div className={hstack({ gap: "8", alignItems: "center" })}>
-    <Toggle size="md" />
-    <Toggle size="md" defaultChecked label="md" />
+    <Switch size="md" />
+    <Switch size="md" defaultChecked label="md" />
   </div>
   <div className={hstack({ gap: "8", alignItems: "center" })}>
-    <Toggle size="lg" />
-    <Toggle size="lg" defaultChecked label="lg" />
+    <Switch size="lg" />
+    <Switch size="lg" defaultChecked label="lg" />
   </div>
 </div>
 ```
@@ -3128,8 +3130,8 @@ Flex의 가로 배치 패턴(`direction="row"`, `align="center"`)을 의미 있�
 
 ```tsx
 <div className={vstack({ gap: "16", alignItems: "flex-start" })}>
-  <Toggle label="비활성화 (꺼짐)" disabled />
-  <Toggle label="비활성화 (켜짐)" disabled defaultChecked />
+  <Switch label="비활성화 (꺼짐)" disabled />
+  <Switch label="비활성화 (켜짐)" disabled defaultChecked />
 </div>
 ```
 
