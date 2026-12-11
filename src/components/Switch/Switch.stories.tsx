@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { hstack, vstack } from "../../../styled-system/patterns";
-import { Toggle } from "./Toggle";
+import { Switch } from "./Switch";
 
 export default {
-  component: Toggle,
+  component: Switch,
   parameters: {
     layout: "centered",
     design: {
@@ -16,30 +16,30 @@ export default {
     defaultChecked: false,
     disabled: false,
   },
-} satisfies Meta<typeof Toggle>;
+} satisfies Meta<typeof Switch>;
 
-export const Basic: StoryObj<typeof Toggle> = {};
+export const Basic: StoryObj<typeof Switch> = {};
 
-export const WithLabel: StoryObj<typeof Toggle> = {
+export const WithLabel: StoryObj<typeof Switch> = {
   args: {
     label: "알림 받기",
   },
 };
 
-export const Sizes: StoryObj<typeof Toggle> = {
+export const Sizes: StoryObj<typeof Switch> = {
   render: (args) => (
     <div className={vstack({ gap: "16", alignItems: "flex-start" })}>
       <div className={hstack({ gap: "8", alignItems: "center" })}>
-        <Toggle {...args} size="sm" />
-        <Toggle {...args} size="sm" defaultChecked label="sm" />
+        <Switch {...args} size="sm" />
+        <Switch {...args} size="sm" defaultChecked label="sm" />
       </div>
       <div className={hstack({ gap: "8", alignItems: "center" })}>
-        <Toggle {...args} size="md" />
-        <Toggle {...args} size="md" defaultChecked label="md" />
+        <Switch {...args} size="md" />
+        <Switch {...args} size="md" defaultChecked label="md" />
       </div>
       <div className={hstack({ gap: "8", alignItems: "center" })}>
-        <Toggle {...args} size="lg" />
-        <Toggle {...args} size="lg" defaultChecked label="lg" />
+        <Switch {...args} size="lg" />
+        <Switch {...args} size="lg" defaultChecked label="lg" />
       </div>
     </div>
   ),
@@ -50,11 +50,11 @@ export const Sizes: StoryObj<typeof Toggle> = {
   },
 };
 
-export const Disabled: StoryObj<typeof Toggle> = {
+export const Disabled: StoryObj<typeof Switch> = {
   render: (args) => (
     <div className={vstack({ gap: "16", alignItems: "flex-start" })}>
-      <Toggle {...args} label="비활성화 (꺼짐)" disabled />
-      <Toggle {...args} label="비활성화 (켜짐)" disabled defaultChecked />
+      <Switch {...args} label="비활성화 (꺼짐)" disabled />
+      <Switch {...args} label="비활성화 (켜짐)" disabled defaultChecked />
     </div>
   ),
   argTypes: {
