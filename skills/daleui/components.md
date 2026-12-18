@@ -103,15 +103,15 @@ Box는 가장 기본적인 레이아웃 컴포넌트입니다.
 
 `import { Box } from "daleui"`
 
-| prop     | 타입                                                                                       | 기본값  | 설명                                     |
-| -------- | ------------------------------------------------------------------------------------------ | ------- | ---------------------------------------- |
-| children | `ReactNode`                                                                                | -       | 자식 요소                                |
-| as       | `As`                                                                                       | `"div"` | 렌더링 태그                              |
-| padding  | `"0" \| "2" \| "4" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -       | 안쪽 여백                                |
-| margin   | `"0" \| "2" \| "4" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -       | 바깥 여백                                |
-| width    | `CSSLength`                                                                                | -       | 너비 (예: "100px", "2rem", "2em", "50%") |
-| height   | `CSSLength`                                                                                | -       | 높이 (예: "100px", "2rem", "2em", "50%") |
-| ref      | `Ref<HTMLElement>`                                                                         | -       | 요소 참조                                |
+| prop     | 타입                                                                                              | 기본값  | 설명                                     |
+| -------- | ------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------- |
+| children | `ReactNode`                                                                                       | -       | 자식 요소                                |
+| as       | `As`                                                                                              | `"div"` | 렌더링 태그                              |
+| padding  | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -       | 안쪽 여백                                |
+| margin   | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -       | 바깥 여백                                |
+| width    | `CSSLength`                                                                                       | -       | 너비 (예: "100px", "2rem", "2em", "50%") |
+| height   | `CSSLength`                                                                                       | -       | 높이 (예: "100px", "2rem", "2em", "50%") |
+| ref      | `Ref<HTMLElement>`                                                                                | -       | 요소 참조                                |
 
 ### 예시
 
@@ -489,7 +489,7 @@ Card의 최상위 컨테이너입니다. 자체 padding이 없어 이미지처�
 
 | prop     | 타입                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 기본값 | 설명        |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----------- |
-| **name** | `"info" \| "x" \| "link" \| "menu" \| "search" \| "award" \| "book" \| "bookOpen" \| "brain" \| "building2" \| "calendar" \| "chartBar" \| "check" \| "chevronDown" \| "chevronLeft" \| "chevronRight" \| "circleAlert" \| "clock" \| "codeXml" \| "copy" \| "download" \| "externalLink" \| "eye" \| "eyeClosed" \| "eyeOff" \| "globe" \| "handHeart" \| "heartHandshake" \| "kr" \| "laptop" \| "loaderCircle" \| "messageCircle" \| "messageCircleMore" \| "moon" \| "palette" \| "penLine" \| "plus" \| "puzzle" \| "share2" \| "shieldCheck" \| "sparkles" \| "star" \| "sun" \| "thumbsUp" \| "trendingUp" \| "user" \| "users" \| "wallet" \| "Discord" \| "GitHub" \| "LinkedIn" \| "Medium" \| "YouTube" \| "Storybook" \| "Figma" \| "Threads" \| "XTwitter" \| "Bluesky" \| "Facebook"` | -      | 아이콘 이름 |
+| **name** | `"info" \| "link" \| "menu" \| "search" \| "award" \| "book" \| "bookOpen" \| "brain" \| "building2" \| "calendar" \| "chartBar" \| "check" \| "chevronDown" \| "chevronLeft" \| "chevronRight" \| "circleAlert" \| "clock" \| "codeXml" \| "copy" \| "download" \| "externalLink" \| "eye" \| "eyeClosed" \| "eyeOff" \| "globe" \| "handHeart" \| "heartHandshake" \| "kr" \| "laptop" \| "loaderCircle" \| "messageCircle" \| "messageCircleMore" \| "moon" \| "palette" \| "penLine" \| "plus" \| "puzzle" \| "share2" \| "shieldCheck" \| "sparkles" \| "star" \| "sun" \| "thumbsUp" \| "trendingUp" \| "user" \| "users" \| "wallet" \| "x" \| "Discord" \| "GitHub" \| "LinkedIn" \| "Medium" \| "YouTube" \| "Storybook" \| "Figma" \| "Threads" \| "XTwitter" \| "Bluesky" \| "Facebook"` | -      | 아이콘 이름 |
 | size     | `"sm" \| "md" \| "lg"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | `"lg"` | 크기        |
 
 ## CardLink
@@ -986,14 +986,14 @@ CSS Flexbox 레이아웃을 위한 컨테이너 컴포넌트입니다.
 
 `import { Flex } from "daleui"`
 
-| prop         | 타입                                                                                       | 기본값  | 설명         |
-| ------------ | ------------------------------------------------------------------------------------------ | ------- | ------------ |
-| **children** | `ReactNode`                                                                                | -       | 자식 요소    |
-| as           | `As`                                                                                       | `"div"` | 렌더링 태그  |
-| gap          | `"0" \| "2" \| "4" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -       | 자식 간 간격 |
-| padding      | `"0" \| "2" \| "4" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -       | 안쪽 여백    |
-| role         | `AriaRole`                                                                                 | -       | ARIA 역할    |
-| ref          | `Ref<HTMLElement>`                                                                         | -       | 요소 참조    |
+| prop         | 타입                                                                                              | 기본값  | 설명         |
+| ------------ | ------------------------------------------------------------------------------------------------- | ------- | ------------ |
+| **children** | `ReactNode`                                                                                       | -       | 자식 요소    |
+| as           | `As`                                                                                              | `"div"` | 렌더링 태그  |
+| gap          | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -       | 자식 간 간격 |
+| padding      | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -       | 안쪽 여백    |
+| role         | `AriaRole`                                                                                        | -       | ARIA 역할    |
+| ref          | `Ref<HTMLElement>`                                                                                | -       | 요소 참조    |
 
 ### 예시
 
@@ -1173,21 +1173,21 @@ CSS Grid 레이아웃을 위한 컨테이너 컴포넌트입니다.
 
 `import { Grid } from "daleui"`
 
-| prop                | 타입                                                                                       | 기본값      | 설명                                                           |
-| ------------------- | ------------------------------------------------------------------------------------------ | ----------- | -------------------------------------------------------------- |
-| **children**        | `ReactNode`                                                                                | -           | 자식 요소                                                      |
-| as                  | `As`                                                                                       | `"div"`     | 렌더링 태그                                                    |
-| gridTemplateColumns | `string`                                                                                   | -           | 열 템플릿 (grid-template-columns)                              |
-| gridTemplateRows    | `string`                                                                                   | -           | 행 템플릿 (grid-template-rows)                                 |
-| gap                 | `"0" \| "2" \| "4" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -           | 자식 간 간격                                                   |
-| padding             | `"0" \| "2" \| "4" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -           | 안쪽 여백                                                      |
-| areas               | `Areas`                                                                                    | -           | 영역 이름 (grid-template-areas, GridItem.gridArea와 함께 사용) |
-| autoFlow            | `"row" \| "column" \| "rowDense" \| "columnDense"`                                         | `"row"`     | 자동 배치 흐름 (grid-auto-flow)                                |
-| justifyItems        | `"end" \| "center" \| "start" \| "stretch"`                                                | `"stretch"` | 아이템 주축 정렬 (justify-items)                               |
-| alignItems          | `"end" \| "center" \| "start" \| "stretch"`                                                | `"stretch"` | 아이템 교차축 정렬 (align-items)                               |
-| justifyContent      | `"end" \| "center" \| "start" \| "stretch" \| "between" \| "around"`                       | -           | 컨테이너 주축 정렬 (justify-content)                           |
-| alignContent        | `"end" \| "center" \| "start" \| "stretch" \| "between" \| "around"`                       | -           | 컨테이너 교차축 정렬 (align-content)                           |
-| ref                 | `Ref<HTMLElement>`                                                                         | -           | 요소 참조                                                      |
+| prop                | 타입                                                                                              | 기본값      | 설명                                                           |
+| ------------------- | ------------------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------- |
+| **children**        | `ReactNode`                                                                                       | -           | 자식 요소                                                      |
+| as                  | `As`                                                                                              | `"div"`     | 렌더링 태그                                                    |
+| gridTemplateColumns | `string`                                                                                          | -           | 열 템플릿 (grid-template-columns)                              |
+| gridTemplateRows    | `string`                                                                                          | -           | 행 템플릿 (grid-template-rows)                                 |
+| gap                 | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -           | 자식 간 간격                                                   |
+| padding             | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "24" \| "32" \| "36" \| "40" \| "48"` | -           | 안쪽 여백                                                      |
+| areas               | `Areas`                                                                                           | -           | 영역 이름 (grid-template-areas, GridItem.gridArea와 함께 사용) |
+| autoFlow            | `"row" \| "column" \| "rowDense" \| "columnDense"`                                                | `"row"`     | 자동 배치 흐름 (grid-auto-flow)                                |
+| justifyItems        | `"center" \| "start" \| "end" \| "stretch"`                                                       | `"stretch"` | 아이템 주축 정렬 (justify-items)                               |
+| alignItems          | `"center" \| "start" \| "end" \| "stretch"`                                                       | `"stretch"` | 아이템 교차축 정렬 (align-items)                               |
+| justifyContent      | `"center" \| "start" \| "end" \| "stretch" \| "between" \| "around"`                              | -           | 컨테이너 주축 정렬 (justify-content)                           |
+| alignContent        | `"center" \| "start" \| "end" \| "stretch" \| "between" \| "around"`                              | -           | 컨테이너 교차축 정렬 (align-content)                           |
+| ref                 | `Ref<HTMLElement>`                                                                                | -           | 요소 참조                                                      |
 
 ### 예시
 
@@ -1841,7 +1841,7 @@ Flex의 가로 배치 패턴(`direction="row"`, `align="center"`)을 의미 있�
 
 | prop     | 타입                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 기본값 | 설명        |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----------- |
-| **name** | `"info" \| "x" \| "link" \| "menu" \| "search" \| "award" \| "book" \| "bookOpen" \| "brain" \| "building2" \| "calendar" \| "chartBar" \| "check" \| "chevronDown" \| "chevronLeft" \| "chevronRight" \| "circleAlert" \| "clock" \| "codeXml" \| "copy" \| "download" \| "externalLink" \| "eye" \| "eyeClosed" \| "eyeOff" \| "globe" \| "handHeart" \| "heartHandshake" \| "kr" \| "laptop" \| "loaderCircle" \| "messageCircle" \| "messageCircleMore" \| "moon" \| "palette" \| "penLine" \| "plus" \| "puzzle" \| "share2" \| "shieldCheck" \| "sparkles" \| "star" \| "sun" \| "thumbsUp" \| "trendingUp" \| "user" \| "users" \| "wallet" \| "Discord" \| "GitHub" \| "LinkedIn" \| "Medium" \| "YouTube" \| "Storybook" \| "Figma" \| "Threads" \| "XTwitter" \| "Bluesky" \| "Facebook"` | -      | 아이콘 이름 |
+| **name** | `"info" \| "link" \| "menu" \| "search" \| "award" \| "book" \| "bookOpen" \| "brain" \| "building2" \| "calendar" \| "chartBar" \| "check" \| "chevronDown" \| "chevronLeft" \| "chevronRight" \| "circleAlert" \| "clock" \| "codeXml" \| "copy" \| "download" \| "externalLink" \| "eye" \| "eyeClosed" \| "eyeOff" \| "globe" \| "handHeart" \| "heartHandshake" \| "kr" \| "laptop" \| "loaderCircle" \| "messageCircle" \| "messageCircleMore" \| "moon" \| "palette" \| "penLine" \| "plus" \| "puzzle" \| "share2" \| "shieldCheck" \| "sparkles" \| "star" \| "sun" \| "thumbsUp" \| "trendingUp" \| "user" \| "users" \| "wallet" \| "x" \| "Discord" \| "GitHub" \| "LinkedIn" \| "Medium" \| "YouTube" \| "Storybook" \| "Figma" \| "Threads" \| "XTwitter" \| "Bluesky" \| "Facebook"` | -      | 아이콘 이름 |
 | tone     | `Tone`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | -      | 색조        |
 | size     | `"sm" \| "md" \| "lg" \| "xs"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | -      | 크기        |
 | solid    | `boolean`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | -      | 솔리드 여부 |
@@ -2764,6 +2764,57 @@ Flex의 가로 배치 패턴(`direction="row"`, `align="center"`)을 의미 있�
 </Grid>
 ```
 
+## Switch
+
+스위치(Switch)는 On/Off 두 가지 상태를 즉시 전환할 수 있는 컴포넌트입니다.
+별도의 저장이나 확인 절차 없이 선택 즉시 설정이 반영되는 항목에 사용합니다.
+
+`import { Switch } from "daleui"`
+
+| prop            | 타입                         | 기본값 | 설명                                                     |
+| --------------- | ---------------------------- | ------ | -------------------------------------------------------- |
+| size            | `SwitchSize`                 | `"md"` | 사이즈                                                   |
+| checked         | `boolean`                    | -      | 제어 모드 체크 여부                                      |
+| defaultChecked  | `boolean`                    | -      | 비제어 모드 초기 체크 여부                               |
+| disabled        | `boolean`                    | -      | 비활성화 여부                                            |
+| readOnly        | `boolean`                    | -      | 읽기 전용 여부                                           |
+| onChange        | `(checked: boolean) => void` | -      | 체크 상태 변경 핸들러                                    |
+| label           | `string`                     | -      | 라벨 내용                                                |
+| name            | `string`                     | -      | 폼 name                                                  |
+| ref             | `Ref<HTMLInputElement>`      | -      | 입력 요소 참조                                           |
+| aria-label      | `string`                     | -      | label 없이 사용할 때 스크린 리더용 접근 가능한 이름      |
+| aria-labelledby | `string`                     | -      | label 없이 사용할 때 외부 요소로 접근 가능한 이름을 지정 |
+
+### 예시
+
+**Sizes**
+
+```tsx
+<div className={vstack({ gap: "16", alignItems: "flex-start" })}>
+  <div className={hstack({ gap: "8", alignItems: "center" })}>
+    <Switch size="sm" />
+    <Switch size="sm" defaultChecked label="sm" />
+  </div>
+  <div className={hstack({ gap: "8", alignItems: "center" })}>
+    <Switch size="md" />
+    <Switch size="md" defaultChecked label="md" />
+  </div>
+  <div className={hstack({ gap: "8", alignItems: "center" })}>
+    <Switch size="lg" />
+    <Switch size="lg" defaultChecked label="lg" />
+  </div>
+</div>
+```
+
+**Disabled**
+
+```tsx
+<div className={vstack({ gap: "16", alignItems: "flex-start" })}>
+  <Switch label="비활성화 (꺼짐)" disabled />
+  <Switch label="비활성화 (켜짐)" disabled defaultChecked />
+</div>
+```
+
 ## Tag
 
 콘텐츠의 속성, 카테고리, 상태(성공, 경고 등)를 키워드 형태로 식별하고 분류하여 시각적으로 강조하는 컴포넌트이다. 필요에 따라 링크 이동이나 삭제와 같은 상호작용 기능을 제공합니다.
@@ -3013,8 +3064,8 @@ Flex의 가로 배치 패턴(`direction="row"`, `align="center"`)을 의미 있�
 
 | prop         | 타입                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 기본값 | 설명                         |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ---------------------------- |
-| leadingIcon  | `"info" \| "x" \| "link" \| "menu" \| "search" \| "award" \| "book" \| "bookOpen" \| "brain" \| "building2" \| "calendar" \| "chartBar" \| "check" \| "chevronDown" \| "chevronLeft" \| "chevronRight" \| "circleAlert" \| "clock" \| "codeXml" \| "copy" \| "download" \| "externalLink" \| "eye" \| "eyeClosed" \| "eyeOff" \| "globe" \| "handHeart" \| "heartHandshake" \| "kr" \| "laptop" \| "loaderCircle" \| "messageCircle" \| "messageCircleMore" \| "moon" \| "palette" \| "penLine" \| "plus" \| "puzzle" \| "share2" \| "shieldCheck" \| "sparkles" \| "star" \| "sun" \| "thumbsUp" \| "trendingUp" \| "user" \| "users" \| "wallet" \| "Discord" \| "GitHub" \| "LinkedIn" \| "Medium" \| "YouTube" \| "Storybook" \| "Figma" \| "Threads" \| "XTwitter" \| "Bluesky" \| "Facebook"` | -      | 선행 아이콘 이름 (Icon.name) |
-| trailingIcon | `"info" \| "x" \| "link" \| "menu" \| "search" \| "award" \| "book" \| "bookOpen" \| "brain" \| "building2" \| "calendar" \| "chartBar" \| "check" \| "chevronDown" \| "chevronLeft" \| "chevronRight" \| "circleAlert" \| "clock" \| "codeXml" \| "copy" \| "download" \| "externalLink" \| "eye" \| "eyeClosed" \| "eyeOff" \| "globe" \| "handHeart" \| "heartHandshake" \| "kr" \| "laptop" \| "loaderCircle" \| "messageCircle" \| "messageCircleMore" \| "moon" \| "palette" \| "penLine" \| "plus" \| "puzzle" \| "share2" \| "shieldCheck" \| "sparkles" \| "star" \| "sun" \| "thumbsUp" \| "trendingUp" \| "user" \| "users" \| "wallet" \| "Discord" \| "GitHub" \| "LinkedIn" \| "Medium" \| "YouTube" \| "Storybook" \| "Figma" \| "Threads" \| "XTwitter" \| "Bluesky" \| "Facebook"` | -      | 후행 아이콘 이름 (Icon.name) |
+| leadingIcon  | `"info" \| "link" \| "menu" \| "search" \| "award" \| "book" \| "bookOpen" \| "brain" \| "building2" \| "calendar" \| "chartBar" \| "check" \| "chevronDown" \| "chevronLeft" \| "chevronRight" \| "circleAlert" \| "clock" \| "codeXml" \| "copy" \| "download" \| "externalLink" \| "eye" \| "eyeClosed" \| "eyeOff" \| "globe" \| "handHeart" \| "heartHandshake" \| "kr" \| "laptop" \| "loaderCircle" \| "messageCircle" \| "messageCircleMore" \| "moon" \| "palette" \| "penLine" \| "plus" \| "puzzle" \| "share2" \| "shieldCheck" \| "sparkles" \| "star" \| "sun" \| "thumbsUp" \| "trendingUp" \| "user" \| "users" \| "wallet" \| "x" \| "Discord" \| "GitHub" \| "LinkedIn" \| "Medium" \| "YouTube" \| "Storybook" \| "Figma" \| "Threads" \| "XTwitter" \| "Bluesky" \| "Facebook"` | -      | 선행 아이콘 이름 (Icon.name) |
+| trailingIcon | `"info" \| "link" \| "menu" \| "search" \| "award" \| "book" \| "bookOpen" \| "brain" \| "building2" \| "calendar" \| "chartBar" \| "check" \| "chevronDown" \| "chevronLeft" \| "chevronRight" \| "circleAlert" \| "clock" \| "codeXml" \| "copy" \| "download" \| "externalLink" \| "eye" \| "eyeClosed" \| "eyeOff" \| "globe" \| "handHeart" \| "heartHandshake" \| "kr" \| "laptop" \| "loaderCircle" \| "messageCircle" \| "messageCircleMore" \| "moon" \| "palette" \| "penLine" \| "plus" \| "puzzle" \| "share2" \| "shieldCheck" \| "sparkles" \| "star" \| "sun" \| "thumbsUp" \| "trendingUp" \| "user" \| "users" \| "wallet" \| "x" \| "Discord" \| "GitHub" \| "LinkedIn" \| "Medium" \| "YouTube" \| "Storybook" \| "Figma" \| "Threads" \| "XTwitter" \| "Bluesky" \| "Facebook"` | -      | 후행 아이콘 이름 (Icon.name) |
 | placeholder  | `string`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | -      | 플레이스홀더                 |
 | value        | `string`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | -      | 제어 모드 입력 값            |
 | defaultValue | `string`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | -      | 비제어 모드 초기 입력값      |
