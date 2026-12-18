@@ -137,9 +137,9 @@ const controlStyles = cva({
         padding: "4",
       },
       md: {
-        width: "52px", // @TODO: 52px로 고정되어 있는 이유 확인 필요
+        width: "52px",
         height: "8",
-        padding: "6px", // @TODO: 6px로 고정되어 있는 이유 확인 필요
+        padding: "6",
       },
       lg: {
         width: "16",
@@ -190,7 +190,7 @@ const thumbStyles = cva({
   base: {
     display: "block",
     borderRadius: "full",
-    backgroundColor: "appBg", //@TODO: disabled일때 컬러
+    backgroundColor: "appBg",
     filter: "drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15))",
     flexShrink: 0,
     transition: "transform 0.2s",

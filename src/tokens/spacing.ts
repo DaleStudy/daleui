@@ -7,6 +7,7 @@ export const spacing = {
   "0": { value: "0rem" },
   "2": { value: "0.125rem" },
   "4": { value: "0.25rem" },
+  "6": { value: "0.375rem" },
   "8": { value: "0.5rem" },
   "12": { value: "0.75rem" },
   "16": { value: "1rem" },
