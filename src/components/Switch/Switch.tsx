@@ -54,7 +54,7 @@ export const Switch = ({
       disabled={disabled}
       readOnly={readOnly}
       onCheckedChange={(details) => onChange?.(details.checked)}
-      name={checked === undefined ? name : undefined}
+      name={name}
       className={rootStyles({ disabled, readOnly })}
     >
       <ArkSwitch.Control
@@ -72,9 +72,6 @@ export const Switch = ({
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
       />
-      {checked !== undefined && name && (
-        <input type="checkbox" hidden name={name} checked={checked} />
-      )}
     </ArkSwitch.Root>
   );
 };
