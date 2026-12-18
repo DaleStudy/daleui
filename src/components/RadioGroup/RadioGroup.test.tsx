@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, test, vi } from "vitest";
@@ -16,6 +16,23 @@ describe("RadioGroup", () => {
     expect(screen.getByText("Test Radio Group")).toBeInTheDocument();
     expect(screen.getByText("Option 1")).toBeInTheDocument();
     expect(screen.getByText("Option 2")).toBeInTheDocument();
+  });
+
+  test("활성 그룹에서 이름으로 라디오 선택지를 찾을 수 있다", () => {
+    render(
+      <RadioGroup name="test" label="Test Radio Group">
+        <RadioGroup.Item value="option1">Option 1</RadioGroup.Item>
+        <RadioGroup.Item value="option2">Option 2</RadioGroup.Item>
+      </RadioGroup>,
+    );
+
+    const group = screen.getByRole("radiogroup", { name: "Test Radio Group" });
+    expect(
+      within(group).getByRole("radio", { name: "Option 1" }),
+    ).toBeEnabled();
+    expect(
+      within(group).getByRole("radio", { name: "Option 2" }),
+    ).toBeEnabled();
   });
 
   test("defaultValue가 제공되면 해당 값을 선택한다", () => {
@@ -76,11 +93,14 @@ describe("RadioGroup", () => {
       </RadioGroup>,
     );
 
-    const option1 = screen.getByLabelText("Option 1");
-    const option2 = screen.getByLabelText("Option 2");
-
-    expect(option1).toBeDisabled();
-    expect(option2).toBeDisabled();
+    const group = screen.getByRole("radiogroup", { name: "Test Radio Group" });
+    expect(group).toHaveAttribute("aria-disabled", "true");
+    expect(
+      within(group).getByRole("radio", { name: "Option 1" }),
+    ).toBeDisabled();
+    expect(
+      within(group).getByRole("radio", { name: "Option 2" }),
+    ).toBeDisabled();
   });
 
   test("그룹 disabled가 하위 RadioGroup.Item의 disabled 스타일을 적용한다", () => {

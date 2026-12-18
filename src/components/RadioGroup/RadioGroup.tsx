@@ -236,12 +236,12 @@ export function RadioGroupItem({
             invalid: showInvalid,
           })}
         />
-        <ArkRadioGroup.ItemHiddenInput
-          ref={ref}
-          aria-invalid={invalid}
-          aria-required={required}
-        />
       </ArkRadioGroup.ItemControl>
+      <ArkRadioGroup.ItemHiddenInput
+        ref={ref}
+        aria-invalid={invalid}
+        aria-required={required}
+      />
       {children && (
         <ArkRadioGroup.ItemText
           className={labelTextStyles({
