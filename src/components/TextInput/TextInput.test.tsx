@@ -203,7 +203,7 @@ describe("TextInput label", () => {
 
   test("필수 입력은 접근성 이름과 필수 상태를 제공한다", () => {
     render(<TextInput label="이름" required />);
-    expect(screen.getByRole("textbox", { name: "이름 (필수)" })).toBeRequired();
+    expect(screen.getByRole("textbox", { name: "이름" })).toBeRequired();
   });
 
   test("label + disabled이면 레이블이 비활성화 스타일이 된다", () => {

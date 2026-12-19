@@ -5,7 +5,6 @@ import {
 import { Check } from "lucide-react";
 import React from "react";
 import { css, cva } from "../../../styled-system/css";
-import { visuallyHidden } from "../../../styled-system/patterns";
 import type { Tone } from "../../tokens/colors";
 import { HelperText } from "../shared/HelperText";
 import { useField } from "../shared/useField";
@@ -101,18 +100,15 @@ export const Checkbox = ({
           <ArkCheckbox.Label className={labelStyles({ disabled: isDisabled })}>
             {label}
             {required && (
-              <>
-                <span
-                  aria-hidden="true"
-                  className={css({
-                    color: isDisabled ? "fg.neutral.disabled" : "fg.danger",
-                  })}
-                >
-                  {" "}
-                  *
-                </span>
-                <span className={visuallyHidden()}> (필수)</span>
-              </>
+              <span
+                aria-hidden="true"
+                className={css({
+                  color: isDisabled ? "fg.neutral.disabled" : "fg.danger",
+                })}
+              >
+                {" "}
+                *
+              </span>
             )}
           </ArkCheckbox.Label>
         )}

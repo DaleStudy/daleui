@@ -205,7 +205,7 @@ describe("PasswordInput label", () => {
   test("필수 입력은 접근성 이름과 필수 상태를 제공한다", () => {
     render(<PasswordInput label="비밀번호" required />);
     const input = screen.getByLabelText(/비밀번호/, { selector: "input" });
-    expect(input).toHaveAccessibleName("비밀번호 (필수)");
+    expect(input).toHaveAccessibleName("비밀번호");
     expect(input).toBeRequired();
   });
 

@@ -129,9 +129,6 @@ const styles = cva({
     _focusVisible: {
       layerStyle: "focusRing",
     },
-    "&:disabled:focus-visible": {
-      outlineStyle: "none",
-    },
     // 버튼 내부의 아이콘이 텍스트보다 클 때 아이콘이 텍스트를 침범하는 것을 방지
     "& > svg": {
       maxBlockSize: "100%",

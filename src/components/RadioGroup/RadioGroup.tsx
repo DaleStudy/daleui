@@ -1,7 +1,7 @@
 import { RadioGroup as ArkRadioGroup } from "@ark-ui/react/radio-group";
 import { type ReactNode, createContext, useContext } from "react";
 import { css, cva } from "../../../styled-system/css";
-import { flex, visuallyHidden } from "../../../styled-system/patterns";
+import { flex } from "../../../styled-system/patterns";
 import { HelperText } from "../shared/HelperText";
 import { useField } from "../shared/useField";
 import type { FieldProps } from "../shared/types";
@@ -11,7 +11,7 @@ type RadioGroupTone = "brand" | "neutral";
 const RadioGroupContext = createContext<
   | ({
       tone: RadioGroupTone;
-    } & Pick<FieldProps, "disabled" | "invalid" | "required" | "readOnly">)
+    } & Pick<FieldProps, "disabled" | "invalid" | "readOnly">)
   | null
 >(null);
 
@@ -76,7 +76,6 @@ function RadioGroupRoot({
         tone,
         disabled: isDisabled,
         invalid,
-        required,
         readOnly: isReadOnly,
       }}
     >
@@ -92,6 +91,7 @@ function RadioGroupRoot({
         orientation={orientation}
         className={radioGroupRootStyles}
         aria-describedby={fieldProps["aria-describedby"]}
+        aria-required={required}
       >
         <ArkRadioGroup.Label
           className={css({
@@ -101,18 +101,15 @@ function RadioGroupRoot({
         >
           {label}
           {required && (
-            <>
-              <span
-                aria-hidden="true"
-                className={css({
-                  color: isDisabled ? "fg.neutral.disabled" : "fg.danger",
-                })}
-              >
-                {" "}
-                *
-              </span>
-              <span className={visuallyHidden()}> (필수)</span>
-            </>
+            <span
+              aria-hidden="true"
+              className={css({
+                color: isDisabled ? "fg.neutral.disabled" : "fg.danger",
+              })}
+            >
+              {" "}
+              *
+            </span>
           )}
           {hint && (
             <span
@@ -193,7 +190,6 @@ export function RadioGroupItem({
     tone,
     disabled: groupDisabled,
     invalid,
-    required,
     readOnly: groupReadOnly,
   } = context;
   const isDisabled = disabled || groupDisabled;
@@ -240,11 +236,7 @@ export function RadioGroupItem({
           })}
         />
       </ArkRadioGroup.ItemControl>
-      <ArkRadioGroup.ItemHiddenInput
-        ref={ref}
-        aria-invalid={invalid}
-        aria-required={required}
-      />
+      <ArkRadioGroup.ItemHiddenInput ref={ref} aria-invalid={invalid} />
       {children && (
         <ArkRadioGroup.ItemText
           className={labelTextStyles({

@@ -116,10 +116,11 @@ describe("렌더링", () => {
     },
   );
 
-  test("required 체크박스는 별표를 숨기고 필수를 한 번만 읽으며 선택된다.", async () => {
+  test("필수 체크박스는 이름에 별표를 포함하지 않고 선택할 수 있다.", async () => {
     const user = userEvent.setup();
     render(<Checkbox label="동의" required />);
-    const checkbox = screen.getByRole("checkbox", { name: "동의 (필수)" });
+    const checkbox = screen.getByRole("checkbox", { name: "동의" });
+    expect(checkbox).toBeRequired();
     const asterisk = screen.getByText("*");
     expect(asterisk).toHaveAttribute("aria-hidden", "true");
     expect(asterisk).toHaveClass("c_fg.danger");
@@ -133,11 +134,11 @@ describe("렌더링", () => {
     expect(screen.queryByText("*")).not.toBeInTheDocument();
   });
 
-  test("required + disabled에서도 필수 이름과 비활성화 별표 색상을 유지한다.", () => {
+  test("required + disabled에서도 필수 상태와 비활성화 별표 색상을 유지한다.", () => {
     render(<Checkbox label="동의" required disabled />);
-    expect(
-      screen.getByRole("checkbox", { name: "동의 (필수)" }),
-    ).toBeDisabled();
+    const checkbox = screen.getByRole("checkbox", { name: "동의" });
+    expect(checkbox).toBeDisabled();
+    expect(checkbox).toBeRequired();
     expect(screen.getByText("*")).toHaveClass("c_fg.neutral.disabled");
   });
 

@@ -186,6 +186,7 @@ export function Select({
             labelText={label}
             htmlFor={selectId}
             required={required}
+            announceRequired={false}
             disabled={isDisabled}
           />
         </div>

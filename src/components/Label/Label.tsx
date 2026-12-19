@@ -24,8 +24,10 @@ export interface LabelProps extends HTMLAttributes<HTMLLabelElement> {
   tone?: LabelTone;
   /** 비활성화 여부 */
   disabled?: boolean;
-  /** 필수 입력 여부 (별표는 시각적으로, "(필수)"는 스크린 리더에 표시) */
+  /** 필수 항목 별표 표시 여부 */
   required?: boolean;
+  /** 연결된 컨트롤이 필수 상태를 제공하면 false로 설정합니다. 기본값은 true입니다. */
+  announceRequired?: boolean;
   /** 연결 대상 요소 id */
   htmlFor?: string;
   /** 요소 참조 */
@@ -41,7 +43,7 @@ export interface LabelProps extends HTMLAttributes<HTMLLabelElement> {
  *
  * ### 접근성(Accessibility) 안내
  * - 이 컴포넌트는 `<label>` 태그를 사용하여 시맨틱하게 구현되어 있습니다.
- * - `required`를 true로 설정하면 화면에는 별표(*), 스크린 리더에는 "(필수)"가 라벨의 일부로 제공됩니다.
+ * - `required`이면 별표를 표시합니다. 연결된 컨트롤이 필수 상태를 제공하면 `announceRequired={false}`로 라벨의 "(필수)" 문구를 생략합니다.
  * - `disabled` 상태에서도 `required` 별표는 표시되지만, 비활성화 색상으로 변경됩니다.
  * - `htmlFor` 또는 `children`으로 입력 요소를 연결하면, 라벨 클릭 시 해당 입력 요소로 포커스가 이동합니다.
  */
@@ -51,6 +53,7 @@ export function Label({
   labelText,
   tone = "neutral",
   required = false,
+  announceRequired = true,
   disabled = false,
   className,
   ...rest
@@ -79,7 +82,9 @@ export function Label({
             {" "}
             *
           </span>
-          <span className={visuallyHidden()}> (필수)</span>
+          {announceRequired && (
+            <span className={visuallyHidden()}> (필수)</span>
+          )}
         </>
       )}
       {children && <div className={css({ marginTop: "8" })}>{children}</div>}

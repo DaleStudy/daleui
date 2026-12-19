@@ -647,9 +647,7 @@ describe("Select label", () => {
         <option value="react">React</option>
       </Select>,
     );
-    expect(
-      screen.getByRole("combobox", { name: "프레임워크 (필수)" }),
-    ).toBeRequired();
+    expect(screen.getByRole("combobox", { name: "프레임워크" })).toBeRequired();
   });
 
   test("label + disabled이면 레이블이 비활성화 스타일이 된다", () => {

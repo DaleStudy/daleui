@@ -294,7 +294,7 @@ describe("RadioGroup hint", () => {
     expect(screen.getByText("*")).toHaveAttribute("aria-hidden", "true");
     expect(
       screen.getByRole("radiogroup", {
-        name: "Test Radio Group (필수) (옵션 선택)",
+        name: "Test Radio Group (옵션 선택)",
       }),
     ).toBeInTheDocument();
   });
@@ -382,7 +382,7 @@ describe("RadioGroup invalid", () => {
 });
 
 describe("RadioGroup required", () => {
-  test("required 그룹은 별표를 숨기고 필수를 한 번만 읽으며 항목을 선택할 수 있다", async () => {
+  test("필수 그룹은 이름에 별표를 포함하지 않고 항목을 선택할 수 있다", async () => {
     const user = userEvent.setup();
     render(
       <RadioGroup name="test" label="선택 항목" required>
@@ -391,8 +391,8 @@ describe("RadioGroup required", () => {
     );
 
     expect(
-      screen.getByRole("radiogroup", { name: "선택 항목 (필수)" }),
-    ).toBeInTheDocument();
+      screen.getByRole("radiogroup", { name: "선택 항목" }),
+    ).toHaveAttribute("aria-required", "true");
     const asterisk = screen.getByText("*");
     expect(asterisk).toHaveAttribute("aria-hidden", "true");
     expect(asterisk).toHaveClass("c_fg.danger");
@@ -427,7 +427,7 @@ describe("RadioGroup required", () => {
     expect(screen.queryByText("*")).not.toBeInTheDocument();
   });
 
-  test("required + disabled이면 필수 이름과 비활성화 별표 색상을 유지한다", () => {
+  test("required + disabled이면 필수 상태와 비활성화 별표 색상을 유지한다", () => {
     render(
       <RadioGroup name="test" label="선택 항목" required disabled>
         <RadioGroup.Item value="option1">Option 1</RadioGroup.Item>
@@ -435,8 +435,8 @@ describe("RadioGroup required", () => {
     );
 
     expect(
-      screen.getByRole("radiogroup", { name: "선택 항목 (필수)" }),
-    ).toBeInTheDocument();
+      screen.getByRole("radiogroup", { name: "선택 항목" }),
+    ).toHaveAttribute("aria-required", "true");
     expect(screen.getByText("*")).toHaveClass("c_fg.neutral.disabled");
     expect(screen.getByRole("radio", { name: "Option 1" })).toBeDisabled();
   });
@@ -448,20 +448,29 @@ describe("RadioGroup required", () => {
       </RadioGroup>,
     );
 
-    const radio = screen.getByLabelText("Option 1");
-    expect(radio).toHaveAttribute("aria-required", "false");
+    expect(screen.getByRole("radiogroup")).toHaveAttribute(
+      "aria-required",
+      "false",
+    );
   });
 
-  test("required={true}일 때 aria-required='true'", () => {
+  test("그룹만 필수 상태를 제공하고 선택 없이 제출할 수 있다", () => {
     render(
-      <RadioGroup name="test" label="Test Radio Group" required>
-        <RadioGroup.Item value="option1">Option 1</RadioGroup.Item>
-      </RadioGroup>,
+      <form aria-label="선택 폼">
+        <RadioGroup name="test" label="Test Radio Group" required>
+          <RadioGroup.Item value="option1">Option 1</RadioGroup.Item>
+        </RadioGroup>
+      </form>,
     );
 
-    const radio = screen.getByLabelText("Option 1");
-    expect(radio).toHaveAttribute("aria-required", "true");
-    expect(radio).toHaveProperty("required", false);
+    expect(screen.getByRole("radiogroup")).toHaveAttribute(
+      "aria-required",
+      "true",
+    );
+    expect(screen.getByRole("radio")).not.toHaveAttribute("aria-required");
+    expect(screen.getByRole<HTMLFormElement>("form").checkValidity()).toBe(
+      true,
+    );
   });
 
   test("required={false}일 때 aria-required='false'", () => {
@@ -471,8 +480,10 @@ describe("RadioGroup required", () => {
       </RadioGroup>,
     );
 
-    const radio = screen.getByLabelText("Option 1");
-    expect(radio).toHaveAttribute("aria-required", "false");
+    expect(screen.getByRole("radiogroup")).toHaveAttribute(
+      "aria-required",
+      "false",
+    );
   });
 });
 

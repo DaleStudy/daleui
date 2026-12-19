@@ -99,6 +99,7 @@ export function TextInput({
             labelText={label}
             htmlFor={inputId}
             required={required}
+            announceRequired={false}
             disabled={isDisabled}
           />
         </div>
