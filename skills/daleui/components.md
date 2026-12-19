@@ -1961,16 +1961,16 @@ Flex의 가로 배치 패턴(`direction="row"`, `align="center"`)을 의미 있�
 
 `import { Label } from "daleui"`
 
-| prop             | 타입                    | 기본값      | 설명                                                |
-| ---------------- | ----------------------- | ----------- | --------------------------------------------------- |
-| children         | `LabelFormChild`        | -           | 연결할 폼 자식 요소                                 |
-| **labelText**    | `string`                | -           | 라벨 문구                                           |
-| tone             | `LabelTone`             | `"neutral"` | 색조                                                |
-| disabled         | `boolean`               | `false`     | 비활성화 여부                                       |
-| required         | `boolean`               | `false`     | 필수 항목 별표 표시 여부                            |
-| announceRequired | `boolean`               | `true`      | 연결된 컨트롤이 필수 상태를 제공하면 `false`로 설정 |
-| htmlFor          | `string`                | -           | 연결 대상 요소 id                                   |
-| ref              | `Ref<HTMLLabelElement>` | -           | 요소 참조                                           |
+| prop             | 타입                    | 기본값      | 설명                                                                          |
+| ---------------- | ----------------------- | ----------- | ----------------------------------------------------------------------------- |
+| children         | `LabelFormChild`        | -           | 연결할 폼 자식 요소                                                           |
+| **labelText**    | `string`                | -           | 라벨 문구                                                                     |
+| tone             | `LabelTone`             | `"neutral"` | 색조                                                                          |
+| disabled         | `boolean`               | `false`     | 비활성화 여부                                                                 |
+| required         | `boolean`               | `false`     | 필수 항목 별표 표시 여부                                                      |
+| announceRequired | `boolean`               | `true`      | 연결된 컨트롤이 필수 상태를 제공하면 false로 설정합니다. 기본값은 true입니다. |
+| htmlFor          | `string`                | -           | 연결 대상 요소 id                                                             |
+| ref              | `Ref<HTMLLabelElement>` | -           | 요소 참조                                                                     |
 
 ### 예시
 
