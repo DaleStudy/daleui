@@ -11,7 +11,7 @@ type RadioGroupTone = "brand" | "neutral";
 const RadioGroupContext = createContext<
   | ({
       tone: RadioGroupTone;
-    } & Pick<FieldProps, "disabled" | "invalid" | "required" | "readOnly">)
+    } & Pick<FieldProps, "disabled" | "invalid" | "readOnly">)
   | null
 >(null);
 
@@ -76,7 +76,6 @@ function RadioGroupRoot({
         tone,
         disabled: isDisabled,
         invalid,
-        required,
         readOnly: isReadOnly,
       }}
     >
@@ -92,6 +91,7 @@ function RadioGroupRoot({
         orientation={orientation}
         className={radioGroupRootStyles}
         aria-describedby={fieldProps["aria-describedby"]}
+        aria-required={required}
       >
         <ArkRadioGroup.Label
           className={css({
@@ -102,7 +102,7 @@ function RadioGroupRoot({
           {label}
           {required && (
             <span
-              data-testid="radiogroup-required-indicator"
+              aria-hidden="true"
               className={css({
                 color: isDisabled ? "fg.neutral.disabled" : "fg.danger",
               })}
@@ -190,7 +190,6 @@ export function RadioGroupItem({
     tone,
     disabled: groupDisabled,
     invalid,
-    required,
     readOnly: groupReadOnly,
   } = context;
   const isDisabled = disabled || groupDisabled;
@@ -236,12 +235,8 @@ export function RadioGroupItem({
             invalid: showInvalid,
           })}
         />
-        <ArkRadioGroup.ItemHiddenInput
-          ref={ref}
-          aria-invalid={invalid}
-          aria-required={required}
-        />
       </ArkRadioGroup.ItemControl>
+      <ArkRadioGroup.ItemHiddenInput ref={ref} aria-invalid={invalid} />
       {children && (
         <ArkRadioGroup.ItemText
           className={labelTextStyles({
@@ -275,10 +270,8 @@ const radioCircleStyles = cva({
     position: "absolute",
     pointerEvents: "none",
     borderColor: "slate.9",
-    "[data-focus-visible] &, [data-active] &": {
-      outline: "solid",
-      outlineWidth: "md",
-      outlineOffset: "2",
+    "[data-focus-visible]:not([data-disabled]) > &": {
+      layerStyle: "focusRing",
     },
   },
   variants: {
@@ -287,15 +280,15 @@ const radioCircleStyles = cva({
         "[data-state='checked'] &": {
           borderColor: "slate.9",
         },
-        "[data-focus-visible] &, [data-active] &": {
-          outlineColor: "slate.9",
+        "[data-focus-visible]:not([data-disabled]) > &": {
+          outlineColor: "border.neutral.focus",
         },
       },
       brand: {
         "[data-state='checked'] &": {
           borderColor: "fg.brand",
         },
-        "[data-focus-visible] &, [data-active] &": {
+        "[data-focus-visible]:not([data-disabled]) > &": {
           outlineColor: "border.brand.focus",
         },
       },
@@ -309,7 +302,7 @@ const radioCircleStyles = cva({
     invalid: {
       true: {
         borderColor: "fg.danger!",
-        "[data-focus-visible] &, [data-active] &": {
+        "[data-focus-visible]:not([data-disabled]) > &": {
           outlineColor: "border.danger!",
         },
       },
