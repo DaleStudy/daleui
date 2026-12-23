@@ -43,6 +43,21 @@ function normalizeType(typeStr: string): string {
     .trim();
 }
 
+// TypeScript type checker produces union member order that varies by OS/environment.
+// Sort all-string-literal unions alphabetically for deterministic output.
+function sortStringLiteralUnion(typeStr: string): string {
+  const members = typeStr.split(" | ").map((m) => m.trim());
+  if (!members.every((m) => /^"[^"]*"$/.test(m))) return typeStr;
+  return members
+    .sort((a, b) => {
+      const aIsLower = a[1] === a[1].toLowerCase();
+      const bIsLower = b[1] === b[1].toLowerCase();
+      if (aIsLower !== bIsLower) return aIsLower ? -1 : 1;
+      return a.localeCompare(b);
+    })
+    .join(" | ");
+}
+
 /**
  * 문자열이 하나의 균형 잡힌 괄호쌍으로 통째로 감싸져 있으면 그 괄호를 제거한다.
  * 예: `(() => void)` → `() => void`
@@ -588,11 +603,13 @@ export function extractComponentDocs(): ComponentDoc[] {
       if (ts.isInterfaceDeclaration(propsNode)) {
         props = propsNode.members.filter(ts.isPropertySignature).map((prop) => {
           const propName = getPropName(prop.name);
-          const rawType = normalizeType(
-            checker.typeToString(
-              checker.getTypeAtLocation(prop),
-              prop,
-              ts.TypeFormatFlags.NoTruncation,
+          const rawType = sortStringLiteralUnion(
+            normalizeType(
+              checker.typeToString(
+                checker.getTypeAtLocation(prop),
+                prop,
+                ts.TypeFormatFlags.NoTruncation,
+              ),
             ),
           );
           const required = !prop.questionToken;
@@ -616,11 +633,13 @@ export function extractComponentDocs(): ComponentDoc[] {
         const optionalNames = new Set<string>();
 
         const propTypeStr = (decl: ts.PropertySignature) =>
-          normalizeType(
-            checker.typeToString(
-              checker.getTypeAtLocation(decl),
-              decl,
-              ts.TypeFormatFlags.NoTruncation,
+          sortStringLiteralUnion(
+            normalizeType(
+              checker.typeToString(
+                checker.getTypeAtLocation(decl),
+                decl,
+                ts.TypeFormatFlags.NoTruncation,
+              ),
             ),
           );
         const propDesc = (decl: ts.PropertySignature) =>
