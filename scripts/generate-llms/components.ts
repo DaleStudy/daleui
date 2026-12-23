@@ -45,17 +45,22 @@ function normalizeType(typeStr: string): string {
 
 // TypeScript type checker produces union member order that varies by OS/environment.
 // Sort all-string-literal unions alphabetically for deterministic output.
+// Excludes `undefined` from sorting (optional props always append `| undefined`).
 function sortStringLiteralUnion(typeStr: string): string {
   const members = typeStr.split(" | ").map((m) => m.trim());
-  if (!members.every((m) => /^"[^"]*"$/.test(m))) return typeStr;
-  return members
-    .sort((a, b) => {
-      const aIsLower = a[1] === a[1].toLowerCase();
-      const bIsLower = b[1] === b[1].toLowerCase();
-      if (aIsLower !== bIsLower) return aIsLower ? -1 : 1;
-      return a.localeCompare(b);
-    })
-    .join(" | ");
+  const stringLiterals = members.filter((m) => m !== "undefined");
+  if (stringLiterals.length < 2) return typeStr;
+  if (!stringLiterals.every((m) => /^"[^"]*"$/.test(m))) return typeStr;
+  const sorted = [...stringLiterals].sort((a, b) => {
+    const aIsLower = a[1] === a[1].toLowerCase();
+    const bIsLower = b[1] === b[1].toLowerCase();
+    if (aIsLower !== bIsLower) return aIsLower ? -1 : 1;
+    return a.localeCompare(b);
+  });
+  const hasUndefined = members.includes("undefined");
+  return hasUndefined
+    ? [...sorted, "undefined"].join(" | ")
+    : sorted.join(" | ");
 }
 
 /**
