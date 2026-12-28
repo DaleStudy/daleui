@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { vstack } from "../../../styled-system/patterns";
+import { css } from "../../../styled-system/css";
+import { hstack, vstack } from "../../../styled-system/patterns";
 import { Button } from "./Button";
 import { Icon } from "../Icon/Icon";
 
@@ -19,6 +20,7 @@ export default {
     tone: "brand",
     type: "button",
     disabled: false,
+    singleLine: false,
     fullWidth: false,
     loading: false,
   },
@@ -145,6 +147,23 @@ export const Disabled: StoryObj<typeof Button> = {
       control: false,
     },
   },
+};
+
+export const SingleLine: StoryObj<typeof Button> = {
+  args: {
+    children: "전송",
+    singleLine: true,
+  },
+  render: (args) => (
+    <div className={hstack({ gap: "12", width: "20rem" })}>
+      <textarea
+        aria-label="메시지"
+        placeholder="메시지를 입력하세요"
+        className={css({ width: "100%", minWidth: "0" })}
+      />
+      <Button {...args} />
+    </div>
+  ),
 };
 
 export const FullWidth: StoryObj<typeof Button> = {

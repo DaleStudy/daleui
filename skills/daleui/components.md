@@ -226,6 +226,7 @@ Box는 가장 기본적인 레이아웃 컴포넌트입니다.
 | ------------ | ---------------------------------- | ---------- | -------------------- |
 | **children** | `ReactNode`                        | -          | 버튼 내용            |
 | disabled     | `boolean`                          | -          | 비활성화 여부        |
+| singleLine   | `boolean`                          | `false`    | 레이블 한 줄 표시    |
 | fullWidth    | `boolean`                          | -          | 전체 너비 여부       |
 | loading      | `boolean`                          | -          | 로딩 표시 여부       |
 | size         | `size`                             | `"md"`     | 크기                 |
@@ -284,6 +285,19 @@ Box는 가장 기본적인 레이아웃 컴포넌트입니다.
 <div className={vstack({ gap: "16" })}>
   <Button>활성화 버튼</Button>
   <Button disabled>비활성화 버튼</Button>
+</div>
+```
+
+**SingleLine**
+
+```tsx
+<div className={hstack({ gap: "12", width: "20rem" })}>
+  <textarea
+    aria-label="메시지"
+    placeholder="메시지를 입력하세요"
+    className={css({ width: "100%", minWidth: "0" })}
+  />
+  <Button singleLine>전송</Button>
 </div>
 ```
 

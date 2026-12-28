@@ -14,6 +14,8 @@ export interface ButtonProps extends Omit<
   children: React.ReactNode;
   /** 비활성화 여부 */
   disabled?: boolean;
+  /** 레이블 한 줄 표시 */
+  singleLine?: boolean;
   /** 전체 너비 여부 */
   fullWidth?: boolean;
   /** 로딩 표시 여부 */
@@ -38,6 +40,7 @@ export const Button = ({
   className,
   children,
   variant = "solid",
+  singleLine = false,
   fullWidth,
   loading,
   size = "md",
@@ -67,7 +70,7 @@ export const Button = ({
           hstack({ gap: "4" }),
           css({
             visibility: loading ? "hidden" : "visible",
-            whiteSpace: "normal",
+            whiteSpace: singleLine ? "nowrap" : "normal",
             wordBreak: "keep-all",
             overflowWrap: "anywhere",
           }),
