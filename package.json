@@ -83,7 +83,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-playwright": "^2.2.2",
-    "chromatic": "^18.14.4",
+    "chromatic": "^18.15.3",
     "eslint": "^10.15.0",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-react-hooks": "^7.1.1",
