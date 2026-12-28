@@ -134,6 +134,9 @@ export const Disabled: StoryObj<typeof Button> = {
         <Button {...args} disabled>
           비활성화 버튼
         </Button>
+        <Button {...args} variant="outline" disabled>
+          비활성화 아웃라인 버튼
+        </Button>
       </div>
     );
   },
@@ -212,7 +215,17 @@ export const Loading: StoryObj<typeof Button> = {
     loading: true,
   },
   render: (args) => {
-    return <Button {...args}>로딩 버튼</Button>;
+    return (
+      <div className={vstack({ gap: "16" })}>
+        <Button {...args}>로딩 버튼</Button>
+        <Button {...args} variant="outline">
+          로딩 아웃라인 버튼
+        </Button>
+        <Button {...args} disabled>
+          비활성화 로딩 버튼
+        </Button>
+      </div>
+    );
   },
   argTypes: {
     children: {

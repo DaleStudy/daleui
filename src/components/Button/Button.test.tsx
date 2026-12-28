@@ -167,12 +167,13 @@ test("로딩 상태가 올바르게 렌더링 됨", () => {
   expect(loader).toBeInTheDocument();
 });
 
-test("로딩 중에는 클릭이나 키보드로 폼을 다시 제출할 수 없음", async () => {
+test("로딩 중에는 포커스를 유지하면서 폼을 다시 제출할 수 없음", async () => {
   const user = userEvent.setup();
   const onClick = vi.fn();
   const onSubmit = vi.fn((event) => event.preventDefault());
   const form = (loading: boolean) => (
     <form onSubmit={onSubmit}>
+      <input aria-label="메시지" />
       <Button
         type="submit"
         loading={loading}
@@ -186,17 +187,20 @@ test("로딩 중에는 클릭이나 키보드로 폼을 다시 제출할 수 없
   const { rerender } = render(form(false));
   const button = screen.getByRole("button", { name: "전송" });
   await user.tab();
+  await user.tab();
   expect(button).toHaveFocus();
 
   rerender(form(true));
   await user.keyboard("{Enter} ");
   await user.click(button);
+  expect(button).toHaveFocus();
+  expect(button).toBeEnabled();
+  await user.type(screen.getByRole("textbox", { name: "메시지" }), "{Enter}");
   expect(onClick).not.toHaveBeenCalled();
   expect(onSubmit).not.toHaveBeenCalled();
-  expect(button).toBeDisabled();
 
   rerender(form(false));
-  expect(button).toBeEnabled();
+  expect(button).not.toHaveAttribute("aria-disabled");
   await user.click(button);
   expect(onSubmit).toHaveBeenCalledTimes(1);
 });
@@ -205,7 +209,9 @@ test("로딩 중에도 버튼 이름과 처리 중인 상태를 확인할 수 �
   render(<Button loading>저장</Button>);
   expect(
     screen.getByRole("button", { name: "저장", busy: true }),
-  ).toBeDisabled();
+  ).toHaveAttribute("aria-disabled", "true");
+  // CSS가 없는 테스트 환경이라 숨김 방식은 클래스로 확인
+  expect(screen.getByText("저장")).toHaveClass("op_0");
 });
 
 test("로딩이 끝나면 지정한 비활성 상태와 aria-busy 값이 유지됨", () => {
