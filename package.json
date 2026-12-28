@@ -80,7 +80,7 @@
     "@testing-library/user-event": "^14.6.13",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
+    "@vitejs/plugin-react": "^6.3.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-playwright": "^2.2.2",
     "chromatic": "^18.15.3",
