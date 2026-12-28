@@ -16,7 +16,7 @@ export interface ButtonProps extends Omit<
   disabled?: boolean;
   /** 전체 너비 여부 */
   fullWidth?: boolean;
-  /** 로딩 표시 여부 */
+  /** 로딩 및 재입력 방지 */
   loading?: boolean;
   /** 크기 */
   size?: size;
@@ -52,6 +52,8 @@ export const Button = ({
       ref={ref}
       type={type}
       {...rest}
+      disabled={loading || rest.disabled}
+      aria-busy={loading || rest["aria-busy"]}
       className={cx(
         styles({
           tone: defaultTone,
@@ -66,7 +68,7 @@ export const Button = ({
         className={cx(
           hstack({ gap: "4" }),
           css({
-            visibility: loading ? "hidden" : "visible",
+            opacity: loading ? 0 : 1,
             whiteSpace: "normal",
             wordBreak: "keep-all",
             overflowWrap: "anywhere",
@@ -77,6 +79,7 @@ export const Button = ({
       </div>
       {loading && (
         <div
+          aria-hidden="true"
           className={css({
             position: "absolute",
             top: "50%",
@@ -121,7 +124,7 @@ const styles = cva({
       cursor: "not-allowed",
       bg: "bg.neutral.disabled",
       color: "fg.neutral.disabled",
-      border: "none",
+      borderColor: "transparent",
     },
     "&:focus-visible": {
       outlineStyle: "solid",
