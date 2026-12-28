@@ -61,6 +61,7 @@ export const Button = ({
           variant,
           size,
           fullWidth,
+          singleLine,
         }),
         className,
       )}
@@ -70,7 +71,7 @@ export const Button = ({
           hstack({ gap: "4" }),
           css({
             visibility: loading ? "hidden" : "visible",
-            whiteSpace: singleLine ? "nowrap" : "normal",
+            whiteSpace: "normal",
             wordBreak: "keep-all",
             overflowWrap: "anywhere",
           }),
@@ -170,6 +171,9 @@ const styles = cva({
       brand: {},
       neutral: {},
       danger: {},
+    },
+    singleLine: {
+      true: { minWidth: "max-content" },
     },
     fullWidth: {
       true: {

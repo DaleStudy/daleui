@@ -156,12 +156,11 @@ test("type='button'으로 지정된 버튼 클릭 시 form이 제출되지 않�
 
 test("singleLine을 지정한 경우에만 레이블의 줄바꿈을 막음", () => {
   const { rerender } = render(<Button singleLine>전송</Button>);
-  expect(screen.getByText("전송")).toHaveClass("white-space_nowrap");
+  const button = screen.getByRole("button", { name: "전송" });
+  expect(button).toHaveClass("min-w_max-content");
 
   rerender(<Button>선택한 변경 사항을 검토하고 저장하기</Button>);
-  expect(screen.getByText("선택한 변경 사항을 검토하고 저장하기")).toHaveClass(
-    "white-space_normal",
-  );
+  expect(button).not.toHaveClass("min-w_max-content");
 });
 
 test("fullWidth 속성이 올바르게 적용됨", () => {
