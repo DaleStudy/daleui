@@ -216,6 +216,7 @@ test("로딩이 끝나면 지정한 비활성 상태와 aria-busy 값이 유지�
   );
   const button = screen.getByRole("button");
   expect(button).toHaveAttribute("aria-busy", "true");
+  expect(button).toHaveAttribute("data-loading");
 
   rerender(
     <Button disabled aria-busy={false}>
@@ -224,4 +225,5 @@ test("로딩이 끝나면 지정한 비활성 상태와 aria-busy 값이 유지�
   );
   expect(button).toBeDisabled();
   expect(button).toHaveAttribute("aria-busy", "false");
+  expect(button).not.toHaveAttribute("data-loading");
 });

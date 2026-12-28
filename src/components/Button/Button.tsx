@@ -54,6 +54,7 @@ export const Button = ({
       {...rest}
       disabled={loading || rest.disabled}
       aria-busy={loading || rest["aria-busy"]}
+      data-loading={loading || undefined}
       className={cx(
         styles({
           tone: defaultTone,
@@ -120,8 +121,10 @@ const styles = cva({
     outline: "0",
     position: "relative",
     boxSizing: "border-box",
-    "&:disabled, &:disabled:hover": {
+    "&:disabled": {
       cursor: "not-allowed",
+    },
+    "&:disabled:not([data-loading])": {
       bg: "bg.neutral.disabled",
       color: "fg.neutral.disabled",
       borderColor: "transparent",
@@ -185,10 +188,10 @@ const styles = cva({
       css: {
         bg: "bgSolid.brand",
         color: "fgSolid.brand",
-        "&:hover": {
+        "&:enabled:hover": {
           bg: "bgSolid.brand.hover",
         },
-        "&:active": {
+        "&:enabled:active": {
           bg: "bgSolid.brand.active",
         },
       },
@@ -199,10 +202,10 @@ const styles = cva({
       css: {
         bg: "bgSolid.neutral",
         color: "fgSolid.neutral",
-        "&:hover": {
+        "&:enabled:hover": {
           bg: "bgSolid.neutral.hover",
         },
-        "&:active": {
+        "&:enabled:active": {
           bg: "bgSolid.neutral.active",
         },
       },
@@ -213,10 +216,10 @@ const styles = cva({
       css: {
         bg: "bgSolid.danger",
         color: "fgSolid.danger",
-        "&:hover": {
+        "&:enabled:hover": {
           bg: "bgSolid.danger.hover",
         },
-        "&:active": {
+        "&:enabled:active": {
           bg: "bgSolid.danger.active",
         },
       },
@@ -228,11 +231,11 @@ const styles = cva({
         border: "brand",
         borderWidth: "sm",
         color: "fg.brand",
-        "&:hover": {
+        "&:enabled:hover": {
           color: "fg.brand.hover",
           backgroundColor: "bg.brand.hover",
         },
-        "&:active": {
+        "&:enabled:active": {
           color: "fg.brand.active",
           backgroundColor: "bg.brand.active",
         },
@@ -245,11 +248,11 @@ const styles = cva({
         border: "neutral",
         borderWidth: "sm",
         color: "fg.neutral",
-        "&:hover": {
+        "&:enabled:hover": {
           color: "fg.neutral.hover",
           backgroundColor: "bg.neutral.hover",
         },
-        "&:active": {
+        "&:enabled:active": {
           color: "fg.neutral.active",
           backgroundColor: "bg.neutral.active",
         },
@@ -262,10 +265,10 @@ const styles = cva({
         border: "danger",
         borderWidth: "sm",
         color: "fg.danger",
-        "&:hover": {
+        "&:enabled:hover": {
           backgroundColor: "bg.danger.hover",
         },
-        "&:active": {
+        "&:enabled:active": {
           backgroundColor: "bg.danger.active",
         },
       },
@@ -299,11 +302,11 @@ const styles = cva({
       tone: "brand",
       css: {
         color: "fg.brand",
-        "&:hover": {
+        "&:enabled:hover": {
           bg: "bg.brand.hover",
           color: "fg.brand.hover",
         },
-        "&:active": {
+        "&:enabled:active": {
           bg: "bg.brand.active",
           color: "fg.brand.active",
         },
@@ -314,11 +317,11 @@ const styles = cva({
       tone: "neutral",
       css: {
         color: "fg.neutral",
-        "&:hover": {
+        "&:enabled:hover": {
           bg: "bg.neutral.hover",
           color: "fg.neutral.hover",
         },
-        "&:active": {
+        "&:enabled:active": {
           bg: "bg.neutral.active",
           color: "fg.neutral.active",
         },
@@ -329,10 +332,10 @@ const styles = cva({
       tone: "danger",
       css: {
         color: "fg.danger",
-        "&:hover": {
+        "&:enabled:hover": {
           bg: "bg.danger.hover",
         },
-        "&:active": {
+        "&:enabled:active": {
           bg: "bg.danger.active",
         },
       },
