@@ -16,7 +16,7 @@ export interface ButtonProps extends Omit<
   disabled?: boolean;
   /** 전체 너비 여부 */
   fullWidth?: boolean;
-  /** 로딩 표시 여부 */
+  /** 로딩 및 재입력 방지 */
   loading?: boolean;
   /** 크기 */
   size?: size;
@@ -52,6 +52,11 @@ export const Button = ({
       ref={ref}
       type={type}
       {...rest}
+      // disabled를 쓰면 포커스를 잃으므로 aria-disabled로 표시하고 클릭만 막음
+      aria-disabled={loading || rest["aria-disabled"]}
+      aria-busy={loading || rest["aria-busy"]}
+      onClick={loading ? (event) => event.preventDefault() : rest.onClick}
+      data-loading={loading || undefined}
       className={cx(
         styles({
           tone: defaultTone,
@@ -66,7 +71,7 @@ export const Button = ({
         className={cx(
           hstack({ gap: "4" }),
           css({
-            visibility: loading ? "hidden" : "visible",
+            opacity: loading ? 0 : 1,
             whiteSpace: "normal",
             wordBreak: "keep-all",
             overflowWrap: "anywhere",
@@ -77,6 +82,7 @@ export const Button = ({
       </div>
       {loading && (
         <div
+          aria-hidden="true"
           className={css({
             position: "absolute",
             top: "50%",
@@ -117,11 +123,13 @@ const styles = cva({
     outline: "0",
     position: "relative",
     boxSizing: "border-box",
-    "&:disabled, &:disabled:hover": {
+    "&:disabled, &[data-loading]": {
       cursor: "not-allowed",
+    },
+    "&:disabled:not([data-loading])": {
       bg: "bg.neutral.disabled",
       color: "fg.neutral.disabled",
-      border: "none",
+      borderColor: "transparent",
     },
     "&:focus-visible": {
       outlineStyle: "solid",
@@ -182,10 +190,10 @@ const styles = cva({
       css: {
         bg: "bgSolid.brand",
         color: "fgSolid.brand",
-        "&:hover": {
+        "&:enabled:not([data-loading]):hover": {
           bg: "bgSolid.brand.hover",
         },
-        "&:active": {
+        "&:enabled:not([data-loading]):active": {
           bg: "bgSolid.brand.active",
         },
       },
@@ -196,10 +204,10 @@ const styles = cva({
       css: {
         bg: "bgSolid.neutral",
         color: "fgSolid.neutral",
-        "&:hover": {
+        "&:enabled:not([data-loading]):hover": {
           bg: "bgSolid.neutral.hover",
         },
-        "&:active": {
+        "&:enabled:not([data-loading]):active": {
           bg: "bgSolid.neutral.active",
         },
       },
@@ -210,10 +218,10 @@ const styles = cva({
       css: {
         bg: "bgSolid.danger",
         color: "fgSolid.danger",
-        "&:hover": {
+        "&:enabled:not([data-loading]):hover": {
           bg: "bgSolid.danger.hover",
         },
-        "&:active": {
+        "&:enabled:not([data-loading]):active": {
           bg: "bgSolid.danger.active",
         },
       },
@@ -225,11 +233,11 @@ const styles = cva({
         border: "brand",
         borderWidth: "sm",
         color: "fg.brand",
-        "&:hover": {
+        "&:enabled:not([data-loading]):hover": {
           color: "fg.brand.hover",
           backgroundColor: "bg.brand.hover",
         },
-        "&:active": {
+        "&:enabled:not([data-loading]):active": {
           color: "fg.brand.active",
           backgroundColor: "bg.brand.active",
         },
@@ -242,11 +250,11 @@ const styles = cva({
         border: "neutral",
         borderWidth: "sm",
         color: "fg.neutral",
-        "&:hover": {
+        "&:enabled:not([data-loading]):hover": {
           color: "fg.neutral.hover",
           backgroundColor: "bg.neutral.hover",
         },
-        "&:active": {
+        "&:enabled:not([data-loading]):active": {
           color: "fg.neutral.active",
           backgroundColor: "bg.neutral.active",
         },
@@ -259,10 +267,10 @@ const styles = cva({
         border: "danger",
         borderWidth: "sm",
         color: "fg.danger",
-        "&:hover": {
+        "&:enabled:not([data-loading]):hover": {
           backgroundColor: "bg.danger.hover",
         },
-        "&:active": {
+        "&:enabled:not([data-loading]):active": {
           backgroundColor: "bg.danger.active",
         },
       },
@@ -296,11 +304,11 @@ const styles = cva({
       tone: "brand",
       css: {
         color: "fg.brand",
-        "&:hover": {
+        "&:enabled:not([data-loading]):hover": {
           bg: "bg.brand.hover",
           color: "fg.brand.hover",
         },
-        "&:active": {
+        "&:enabled:not([data-loading]):active": {
           bg: "bg.brand.active",
           color: "fg.brand.active",
         },
@@ -311,11 +319,11 @@ const styles = cva({
       tone: "neutral",
       css: {
         color: "fg.neutral",
-        "&:hover": {
+        "&:enabled:not([data-loading]):hover": {
           bg: "bg.neutral.hover",
           color: "fg.neutral.hover",
         },
-        "&:active": {
+        "&:enabled:not([data-loading]):active": {
           bg: "bg.neutral.active",
           color: "fg.neutral.active",
         },
@@ -326,10 +334,10 @@ const styles = cva({
       tone: "danger",
       css: {
         color: "fg.danger",
-        "&:hover": {
+        "&:enabled:not([data-loading]):hover": {
           bg: "bg.danger.hover",
         },
-        "&:active": {
+        "&:enabled:not([data-loading]):active": {
           bg: "bg.danger.active",
         },
       },

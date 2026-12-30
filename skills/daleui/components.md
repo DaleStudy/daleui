@@ -227,7 +227,7 @@ Box는 가장 기본적인 레이아웃 컴포넌트입니다.
 | **children** | `ReactNode`                        | -          | 버튼 내용            |
 | disabled     | `boolean`                          | -          | 비활성화 여부        |
 | fullWidth    | `boolean`                          | -          | 전체 너비 여부       |
-| loading      | `boolean`                          | -          | 로딩 표시 여부       |
+| loading      | `boolean`                          | -          | 로딩 및 재입력 방지  |
 | size         | `size`                             | `"md"`     | 크기                 |
 | tone         | `"brand" \| "danger" \| "neutral"` | `"brand"`  | 색조                 |
 | type         | `"button" \| "reset" \| "submit"`  | `"button"` | 네이티브 button 타입 |
@@ -284,6 +284,9 @@ Box는 가장 기본적인 레이아웃 컴포넌트입니다.
 <div className={vstack({ gap: "16" })}>
   <Button>활성화 버튼</Button>
   <Button disabled>비활성화 버튼</Button>
+  <Button variant="outline" disabled>
+    비활성화 아웃라인 버튼
+  </Button>
 </div>
 ```
 
@@ -328,7 +331,15 @@ Box는 가장 기본적인 레이아웃 컴포넌트입니다.
 **Loading**
 
 ```tsx
-<Button loading>로딩 버튼</Button>
+<div className={vstack({ gap: "16" })}>
+  <Button loading>로딩 버튼</Button>
+  <Button loading variant="outline">
+    로딩 아웃라인 버튼
+  </Button>
+  <Button loading disabled>
+    비활성화 로딩 버튼
+  </Button>
+</div>
 ```
 
 ## Card
